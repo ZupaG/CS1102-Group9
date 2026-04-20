@@ -1,0 +1,335 @@
+body {
+    /* 1. Background Setup */
+    background: url("bg.jpg") no-repeat center center fixed;
+    background-size: cover;
+    
+    /* 2. Centering Logic (Crucial for the "Studio" look) */
+    color: white;
+    font-family: 'Arial', sans-serif;
+    display: flex;
+    justify-content: center; /* Centers horizontally */
+    align-items: center;     /* Centers vertically */
+    height: 100vh;           /* Uses full screen height */
+    margin: 0;
+    overflow: hidden;        /* Prevents random scrollbars */
+}
+
+#home-page {
+    text-align: center;
+    width: 90%;
+    max-width: 900px;
+    /* Optional: adds a slight dark tint so text stands out against bg.jpg */
+    background: rgba(0, 0, 0, 0.8); 
+    padding: 40px;
+    border-radius: 20px;
+}
+
+h1 { font-size: 1.2rem; color: #00d4ff; margin-bottom: 5px; } 
+h2 { font-size: 2.2rem; text-transform: uppercase; margin-bottom: 30px; color: #fff; }
+h3 { color: #edb110; text-transform: uppercase; letter-spacing: 2px; }
+
+.menu-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr; /* Two buttons per row */
+    gap: 15px;
+    padding: 20px;
+}
+
+/* The "Millionaire" Button Style */
+button {
+    background: #070b1f;
+    color: white;
+    border: 2px solid #3c5a99;
+    border-radius: 30px; 
+    padding: 15px;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+button:hover {
+    border-color: #edb110; 
+    background: #16214d;
+    transform: scale(1.05); /* Makes it pop slightly when you hover */
+}
+
+/* The "I am joining the Quiz" button */
+#start-quiz {
+    grid-column: span 2; 
+    background: #edb110;
+    color: black;
+    font-weight: bold;
+    margin-top: 20px;
+    text-transform: uppercase;
+}
+
+.overlay-box {
+  /* This creates the dark shading (black with 70% transparency) */
+  background-color: rgba(0, 0, 0, 0.7); 
+  
+  /* This creates the blur effect on the image BEHIND the box */
+  backdrop-filter: blur(5px); 
+  
+  padding: 40px;
+  border-radius: 15px;
+  color: rgb(6, 6, 6);
+  text-align: center;
+  border: 1px solid rgba(255, 255, 255, 0.1); /* Subtle border for depth */
+}
+
+.stage-container {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  background: #050505; /* Dark background so lights pop */
+  overflow: hidden;
+}
+
+.light {
+  position: absolute;
+  top: -50px; /* Start slightly off-screen */
+  width: 400px;
+  height: 800px;
+  /* Creates the "beam" look: transparent to white/yellow fade */
+  background: radial-gradient(circle at top, rgba(255, 255, 200, 0.3) 0%, transparent 70%);
+  clip-path: polygon(50% 0%, 0% 100%, 100% 100%); /* Shapes the light into a triangle beam */
+  transform-origin: top center;
+  filter: blur(15px); /* Softens the edges of the beam */
+}
+
+.light-left {
+  left: 70%;
+  animation: swing 4s ease-in-out infinite alternate;
+}
+
+.light-right {
+  right: 70%;
+  animation: swing 4s ease-in-out infinite alternate-reverse; /* Moves opposite to the left light */
+}
+
+.light-middle1 {
+  right: 40%;
+  animation: swing 4s ease-in-out infinite alternate-reverse; /* Moves opposite to the left light */
+}
+.light-middle2 {
+  left: 35%;
+  animation: swing 4s ease-in-out infinite alternate; /* Moves opposite to the left light */
+}
+
+
+@keyframes swing {
+  from {
+    transform: rotate(-25deg);
+  }
+  to {
+    transform: rotate(25deg);
+  }
+}
+
+
+
+
+/*quiz css*/
+.options-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.option {
+    background: #070b1f;
+    border: 2px solid #edb110; 
+    color: white;
+    padding: 15px;
+    border-radius: 5px;
+    transition: 0.2s;
+}
+
+.option:hover {
+    transform: scale(1.05);
+}
+
+/* Speech Bubble styling */
+.bubble {
+    background: white;
+    color: black;
+    padding: 15px;
+    border-radius: 10px;
+    position: relative;
+    width: fit-content;
+    margin: 10px auto;
+}
+
+/* Correct/Wrong Classes */
+.correct { background-color: #28a745 !important; border-color: white !important; }
+.wrong { background-color: #dc3545 !important; border-color: white !important; }
+
+/* The Black Flash Animation */
+@keyframes flash {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0; background-color: black; }
+}
+.flashing { animation: flash 0.4s 4; }
+
+.top-layer {
+    position: relative;   /* Stays on top even when scrolling */
+    z-index: 9;     /* A high number to beat other elements */
+    
+    /* Styling for visibility 
+    bottom: 20px;
+    right: 20px;
+    background-color: #007bff;
+    color: white;
+    padding: 15px;
+    border-radius: 8px; */
+  }
+
+.super-top-layer {
+    position: fixed;   /* Stays on top even when scrolling */
+    z-index: 9999;     /* A high number to beat other elements */
+    
+    /* Styling for visibility 
+    bottom: 20px;
+    right: 20px;
+    background-color: #007bff;
+    color: white;
+    padding: 15px;
+    border-radius: 8px; */
+  }
+
+  
+  /* Speech Bubble Triangle (The 'tail' of the bubble) */
+.bubble::after {
+    content: '';
+    position: absolute;
+    left: -20px;
+    top: 50%;
+    border-width: 10px;
+    border-style: solid;
+    border-color: transparent white transparent transparent;
+}
+
+/* Timer Styling */
+.timer-container {
+    position: relative;
+    width: 80px;
+    height: 80px;
+}
+
+#timer-text {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-weight: bold;
+    font-size: 1.2rem;
+}
+
+svg {
+    transform: rotate(-90deg); /* Start the circle from the top */
+}
+
+circle {
+    fill: none;
+    stroke-width: 6px;
+}
+
+.bg {
+    stroke: #2b1d1d; /* Dark grey background circle */
+}
+
+.progress {
+    stroke: #edb110; /* Yellow/Gold border */
+    stroke-linecap: round;
+    /* Circumference is 2 * pi * 35 = ~220 */
+    stroke-dasharray: 220; 
+    stroke-dashoffset: 0;
+    transition: stroke-dashoffset 1s linear, stroke 0.3s;
+}
+
+#confirm-box {
+     text-align: center;
+    width: 90%;
+    max-width: 900px;
+    background: rgba(0, 0, 0, 0.9); 
+    padding: 40px;
+    border-radius: 20px;
+}
+
+.modal {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0, 0, 0, 0.85);
+    display: flex; justify-content: center; align-items: center;
+    z-index: 9999;
+}
+
+.modal-content {
+    background: #070b1f;
+    border: 3px solid #edb110;
+    padding: 30px;
+    border-radius: 15px;
+    text-align: center;
+    width: 90%; /* Allow it to be responsive */
+    max-width: 450px; /* Give it more room than 300px */
+    z-index: 10000;
+}
+
+.poll-bar-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    width: 100%; /* Ensure it uses the full modal width */
+}
+
+.bar-container {
+    flex-grow: 1; 
+    background: rgba(255, 255, 255, 0.2); /* Darker track so you can see it */
+    height: 25px; /* The height must be set here */
+    border-radius: 5px;
+    overflow: hidden; /* Ensures the gold bar stays inside the rounded corners */
+    position: relative; 
+}
+
+.bar {
+    height: 25px; /* Match the container height exactly */
+    background: linear-gradient(to right, #edb110, #ffcc00); 
+    width: 0%;    /* Start at zero for JS to animate */
+    border-radius: 5px;
+    box-shadow: 0 0 10px rgba(237, 177, 16, 0.5);
+    transition: width 1.5s ease-out; /* The animation */
+    display: block; /* Ensures it behaves like a box */
+}x;
+
+
+.poll-bar-wrapper span {
+    min-width: 20px; /* Label (A, B, C...) */
+    font-weight: bold;
+    color: #edb110;
+}
+
+/* Update the percent span to have a fixed width so it doesn't jump */
+.poll-bar-wrapper span:last-child {
+    min-width: 45px; 
+    text-align: right;
+}
+
+.used {
+    opacity: 0.3;              /* Makes it look faded */
+    cursor: not-allowed;       /* Changes the mouse icon to a 'no' symbol */
+    filter: grayscale(100%);   /* Optional: turns the emoji/icon grey */
+    pointer-events: none;      /* Strictly prevents any more clicks */
+}
+
+.chat-container {
+    height: 300px;
+    overflow-y: auto; /* Adds a scrollbar if the conversation gets long */
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    padding: 10px;
+    background: rgba(0, 0, 0, 0.3);
+    border-radius: 8px;
+    margin-bottom: 20px;
+}
